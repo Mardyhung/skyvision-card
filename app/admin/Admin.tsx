@@ -116,7 +116,7 @@ export default function Admin() {
 
       <h2>官網作品清單</h2>
       <div className="row" style={{ justifyContent: "space-between", marginBottom: 10 }}>
-        <p className="note">共 {catalog.items.length} 件，上次同步：{syncedText}</p>
+        <p className="note">共 {catalog.items.length} 件，上次同步：{syncedText}。同步也會更新獎項清單。</p>
         <button className="btn ghost" disabled={busy} onClick={sync}>從官網同步</button>
       </div>
       <input className="search" type="search" placeholder="搜尋案名、類型，例如 燒肉、飯店" value={q} onChange={(e) => setQ(e.target.value)} aria-label="搜尋官網作品" />
@@ -161,7 +161,7 @@ export default function Admin() {
           </li>
         ))}
       </ul>
-      <button className="btn ghost" style={{ marginTop: 10 }} disabled={s.awards.items.length >= 4} onClick={() => update((d) => { d.awards.items.unshift({ year: String(new Date().getFullYear()), text: "" }); })}>新增獎項（最多 4 筆）</button>
+      <button className="btn ghost" style={{ marginTop: 10 }} onClick={() => update((d) => { d.awards.items.unshift({ year: String(new Date().getFullYear()), text: "" }); })}>新增獎項</button>
 
       <h2>社群連結</h2>
       <ul className="list">

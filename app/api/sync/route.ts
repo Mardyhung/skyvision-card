@@ -34,6 +34,23 @@ export async function POST() {
     const fresh = bySlug.get(w.slug);
     return fresh ? { ...fresh, mode: w.mode } : w;
   });
+  // Awards list from the website's awards page data.
+  try {
+    const ar = await fetch(`${SITE}/api/awards`, { cache: "no-store" });
+    if (ar.ok) {
+      const data = (await ar.json()) as { awards?: { zh?: string; en?: string }[] };
+      const list = (data.awards ?? [])
+        .map((a) => String(a.zh || a.en || "").trim())
+        .filter(Boolean)
+        .map((t) => {
+          const m = t.match(/^(\d{4})\s*(.*)$/);
+          return m ? { year: m[1], text: m[2].replace(/\s*\/\s*/g, "，") } : { year: "", text: t };
+        });
+      if (list.length) s.awards.items = list;
+    }
+  } catch {
+    // keep the current awards when the website cannot be reached
+  }
   await saveSettings(s);
   revalidatePath("/");
   return NextResponse.json({ ok: true, catalog, settings: s });

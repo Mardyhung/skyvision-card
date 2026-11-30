@@ -35,12 +35,13 @@ export default async function Card() {
         </div>
         {p.handle && <p className="handle">{p.handle}</p>}
         <p className="role">{p.title}<small>{p.line}</small></p>
-        <svg className="dim" viewBox="0 0 400 30" role="img" aria-label={`${p.since} 年開業至今`}>
-          <path className="ln" d="M1 14H399M1 6v16M399 6v16M1 14l8-4M1 14l8 4M399 14l-8-4M399 14l-8 4" />
-          <text x="2" y="30">{p.since}</text>
-          <text x="200" y="9" textAnchor="middle">{Y - p.since} 年</text>
-          <text x="398" y="30" textAnchor="end">{Y}</text>
-        </svg>
+        <div className="span" role="img" aria-label={`${p.since} 年開業至今 ${Y - p.since} 年`}>
+          <svg className="dim" viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true">
+            <path className="ln" d="M1 14H299M1 6v16M299 6v16M1 14l8-4M1 14l8 4M299 14l-8-4M299 14l-8 4" />
+          </svg>
+          <span className="yrs">{Y - p.since}<small>年</small></span>
+          <span className="ends"><span>{p.since}</span><span>{Y}</span></span>
+        </div>
       </section>
 
       <nav className="cta" aria-label="聯絡">
@@ -55,10 +56,13 @@ export default async function Card() {
           <div className="sh"><h2>國際獎項</h2><span>{p.since} 至今</span></div>
           <div className="awards">
             <span className="big">{s.awards.count}<small>項國際設計獎</small></span>
-            {s.awards.items.slice(0, 4).map((a) => (
-              <div key={a.year + a.text}><b>{a.year}</b>{a.text}</div>
-            ))}
+            <div className="alist" tabIndex={0} aria-label="獎項清單，可上下滑動">
+              {s.awards.items.map((a, i) => (
+                <div key={i}><b>{a.year}</b>{a.text}</div>
+              ))}
+            </div>
           </div>
+          {s.awards.items.length > 4 && <p className="swipe">上下滑動看全部 {s.awards.items.length} 筆</p>}
         </section>
       )}
 
