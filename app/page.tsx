@@ -2,6 +2,7 @@ import { getSettings } from "@/lib/store";
 import { SITE } from "@/lib/defaults";
 import { siteImage } from "@/lib/img";
 import LineDrawing from "./LineDrawing";
+import Contact from "./Contact";
 
 export const dynamic = "force-dynamic";
 
@@ -30,10 +31,10 @@ export default async function Card() {
         <div className="nm">
           <div className="guide t"><span>cap 880</span></div>
           <div className="vguide" />
-          <h1>{p.name}</h1>
+          <h1>{p.name}{p.nickname && <small>{p.nickname}</small>}</h1>
           <div className="guide b"><span>baseline 0</span></div>
         </div>
-        {p.handle && <p className="handle">{p.handle}</p>}
+        <a className="tel" href={`tel:${p.phone}`}>{p.phoneDisplay}</a>
         <p className="role">{p.title}<small>{p.line}</small></p>
         <div className="span" role="img" aria-label={`${p.since} 年開業至今 ${Y - p.since} 年`}>
           <svg className="dim" viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true">
@@ -44,12 +45,7 @@ export default async function Card() {
         </div>
       </section>
 
-      <nav className="cta" aria-label="聯絡">
-        <a href={`tel:${p.phone}`}><b>01</b>打電話</a>
-        <a href="/vcard"><b>02</b>存聯絡人</a>
-        <a href={p.website}><b>03</b>公司官網</a>
-      </nav>
-      <p className="num">{p.phoneDisplay}</p>
+      <Contact phone={p.phone} website={p.website} qr={p.lineQr ? `/qr?v=${encodeURIComponent(p.lineQr)}` : ""} lineUrl={p.lineUrl} name={p.name} />
 
       {s.awards.items.length > 0 && (
         <section className="sec">

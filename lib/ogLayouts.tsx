@@ -1,6 +1,6 @@
 // Four LINE preview (OG) layouts. Everything that matters stays inside the centre
 // 630 x 630 square, so LINE's landscape card and square crop both keep it.
-export type OgData = { name: string; firm: string; tags: string[]; since: number; year: number; icon: string; word: string };
+export type OgData = { name: string; nickname: string; phone: string; firm: string; tags: string[]; since: number; year: number; icon: string; word: string };
 
 export const OG_W = 1200;
 export const OG_H = 630;
@@ -63,12 +63,16 @@ export function LayoutTitleBlock(d: OgData) {
           <div style={{ fontFamily: "sans", fontSize: 18, color: GOLD }}>A-001</div>
         </div>
         <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", padding: "0 40px", position: "relative" }}>
-          <Crop x={20} y={20} /><Crop x={562} y={20} r /><Crop x={20} y={218} b /><Crop x={562} y={218} r b />
-          <div style={{ fontFamily: "serif", fontSize: 122, letterSpacing: 10, color: INK, lineHeight: 1 }}>{d.name}</div>
-          <div style={{ display: "flex", alignItems: "center", marginTop: 22 }}>
-            <div style={{ width: 40, height: 1, background: GOLD }} />
-            <div style={{ fontFamily: "serif", fontSize: 32, color: INK, letterSpacing: 8, marginLeft: 16 }}>{d.firm}</div>
+          <Crop x={20} y={16} /><Crop x={562} y={16} r /><Crop x={20} y={376} b /><Crop x={562} y={376} r b />
+          <div style={{ display: "flex", alignItems: "flex-end" }}>
+            <div style={{ fontFamily: "serif", fontSize: 112, letterSpacing: 10, color: INK, lineHeight: 1 }}>{d.name}</div>
+            {d.nickname && <div style={{ fontFamily: "serif", fontSize: 30, letterSpacing: 4, color: GOLD2, marginLeft: 10, marginBottom: 8 }}>{d.nickname}</div>}
           </div>
+          <div style={{ display: "flex", alignItems: "center", marginTop: 20 }}>
+            <div style={{ width: 40, height: 1, background: GOLD }} />
+            <div style={{ fontFamily: "serif", fontSize: 30, color: INK, letterSpacing: 8, marginLeft: 16 }}>{d.firm}</div>
+          </div>
+          {d.phone && <div style={{ fontFamily: "serif", fontSize: 30, color: GOLD2, letterSpacing: 4, marginTop: 14, marginLeft: 56 }}>{d.phone}</div>}
         </div>
         <div style={{ display: "flex", borderTop: `1px solid ${GOLD}` }}>
           {d.tags.map((t, i) => (

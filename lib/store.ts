@@ -60,3 +60,31 @@ export async function getCatalog(): Promise<Catalog> {
 export async function saveCatalog(c: Catalog) {
   await writeJson("catalog.json", c);
 }
+
+// Binary files (the LINE QR image).
+export async function saveFile(name: string, body: Buffer, contentType: string) {
+  if (useBlob()) {
+    const { put } = await import("@vercel/blob");
+    await put(name, body, { access: "private", addRandomSuffix: false, allowOverwrite: true, contentType });
+    return;
+  }
+  await fs.mkdir(path.join(process.cwd(), "data"), { recursive: true });
+  await fs.writeFile(path.join(process.cwd(), "data", `local-${name}`), body);
+  await fs.writeFile(path.join(process.cwd(), "data", `local-${name}.type`), contentType);
+}
+
+export async function readFile(name: string): Promise<{ body: ReadableStream | Buffer; contentType: string } | null> {
+  try {
+    if (useBlob()) {
+      const { get } = await import("@vercel/blob");
+      const res = await get(name, { access: "private" });
+      if (!res?.stream) return null;
+      return { body: res.stream, contentType: res.blob.contentType || "image/png" };
+    }
+    const body = await fs.readFile(path.join(process.cwd(), "data", `local-${name}`));
+    const contentType = await fs.readFile(path.join(process.cwd(), "data", `local-${name}.type`), "utf-8");
+    return { body, contentType };
+  } catch {
+    return null;
+  }
+}

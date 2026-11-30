@@ -18,6 +18,9 @@ export type Settings = {
   profile: {
     name: string;
     handle: string;
+    nickname: string;
+    lineQr: string;
+    lineUrl: string;
     title: string;
     line: string;
     phone: string;

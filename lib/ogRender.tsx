@@ -21,8 +21,8 @@ export async function renderOg(layout?: string) {
   const key = (layout && layout in LAYOUTS ? layout : s.og.layout in LAYOUTS ? s.og.layout : "centered") as LayoutKey;
   const year = Number(new Date().toLocaleString("en-US", { timeZone: "Asia/Taipei", year: "numeric" }));
   const tags = s.og.tags.split(/[／/、,，\s]+/).filter(Boolean).slice(0, 3);
-  const data = { name: s.profile.name, firm: s.og.firm, tags, since: s.profile.since, year, icon: await pub("logo-icon-gold.png"), word: await pub("logo-word-ink.png") };
-  const serifText = data.name + data.firm + tags.join("") + "0123456789";
+  const data = { name: s.profile.name, nickname: s.profile.nickname, phone: s.profile.phoneDisplay, firm: s.og.firm, tags, since: s.profile.since, year, icon: await pub("logo-icon-gold.png"), word: await pub("logo-word-ink.png") };
+  const serifText = data.name + data.nickname + data.phone + data.firm + tags.join("") + "0123456789-";
   const [serif, sans] = await Promise.all([font("Noto+Serif+TC", 500, serifText), font("Noto+Sans+TC", 300, "A-0123456789—")]);
   const Layout = LAYOUTS[key];
   return new ImageResponse(<Layout {...data} />, {

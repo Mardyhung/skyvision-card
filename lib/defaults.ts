@@ -6,8 +6,11 @@ export const defaultSettings: Settings = {
   profile: {
     name: "洪嘉彥",
     handle: "董A543",
+    nickname: "周董",
+    lineQr: "",
+    lineUrl: "",
     title: "晴天見設計 SKY VISION 創辦人",
-    line: "餐廳、飯店與宗教空間的室內與建築設計",
+    line: "策略／商空／建築",
     phone: "+886912326426",
     phoneDisplay: "0912-326-426",
     email: "",
@@ -56,7 +59,7 @@ export const defaultSettings: Settings = {
   og: {
     title: "洪嘉彥｜晴天見設計 SKY VISION",
     description: "精準美學 成就卓越商業。餐廳、飯店與宗教空間的室內與建築設計。",
-    layout: "centered",
+    layout: "titleblock",
     firm: "晴天見設計",
     tags: "策略／商空／建築",
   },

@@ -76,6 +76,24 @@ export default function Admin() {
   }
   const confirmLeave = () => { setStatus({ text: "請先儲存目前的修改，再同步", err: true }); return false; };
 
+  async function uploadQr(f: File) {
+    if (dirty) return setStatus({ text: "請先儲存目前的修改，再上傳", err: true });
+    setBusy(true);
+    setStatus({ text: "上傳中" });
+    const fd = new FormData();
+    fd.append("file", f);
+    const r = await fetch("/api/qr", { method: "POST", body: fd });
+    setBusy(false);
+    if (!r.ok) return setStatus({ text: ((await r.json().catch(() => ({}))) as { error?: string }).error || "上傳失敗", err: true });
+    setS(((await r.json()) as { settings: Settings }).settings);
+    setStatus({ text: "QR code 已更新" });
+  }
+  async function removeQr() {
+    if (dirty) return setStatus({ text: "請先儲存目前的修改", err: true });
+    const r = await fetch("/api/qr", { method: "DELETE" });
+    if (r.ok) { setS(((await r.json()) as { settings: Settings }).settings); setStatus({ text: "已移除 QR code" }); }
+  }
+
   const add = (i: CatalogItem) => update((d) => { if (d.works.length < 12) d.works.push({ ...i, mode: i.image ? "photo" : "line" }); });
   const move = (i: number, by: number) => update((d) => { const j = i + by; [d.works[i], d.works[j]] = [d.works[j], d.works[i]]; });
   const remove = (i: number) => update((d) => { d.works.splice(i, 1); });
@@ -142,6 +160,7 @@ export default function Admin() {
       <h2>個人資料</h2>
       <div className="fgrid">
         {field("name", "姓名")}
+        {field("nickname", "名字後的小字（例如 周董）")}
         {field("handle", "網路名稱")}
         {field("title", "職稱")}
         {field("line", "一句話介紹")}
@@ -151,6 +170,24 @@ export default function Admin() {
         {field("website", "官網網址", "url")}
         {field("since", "開業年份", "number")}
         {field("motto", "頁尾標語")}
+      </div>
+
+      <h2>LINE QR code</h2>
+      <div className="row" style={{ alignItems: "flex-start" }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        {p.lineQr ? <img src={`/qr?v=${encodeURIComponent(p.lineQr)}`} alt="目前的 LINE QR code" style={{ width: 120, height: 120, background: "#fff", padding: 6, objectFit: "contain" }} /> : <p className="note">還沒上傳。上傳後名片會多一顆「LINE QR」按鈕。</p>}
+        <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+          <label className="btn ghost" style={{ display: "inline-block" }}>
+            {p.lineQr ? "換一張" : "上傳 QR code 圖片"}
+            <input type="file" accept="image/png,image/jpeg,image/webp" style={{ display: "none" }} onChange={(e) => { const f = e.target.files?.[0]; if (f) uploadQr(f); e.target.value = ""; }} />
+          </label>
+          {p.lineQr && <button className="btn ghost" onClick={removeQr}>移除</button>}
+        </div>
+      </div>
+      <div className="fgrid" style={{ marginTop: 12 }}>
+        <label className="fld">LINE 加好友連結（選填，分享時一起帶出去）
+          <input type="url" placeholder="https://line.me/ti/p/..." value={p.lineUrl} onChange={(e) => update((d) => { d.profile.lineUrl = e.target.value; })} />
+        </label>
       </div>
 
       <h2>獎項</h2>
