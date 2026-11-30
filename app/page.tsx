@@ -1,7 +1,6 @@
 import { getSettings } from "@/lib/store";
 import { SITE } from "@/lib/defaults";
 import { siteImage } from "@/lib/img";
-import Portrait from "./Portrait";
 import LineDrawing from "./LineDrawing";
 import Contact from "./Contact";
 
@@ -35,13 +34,8 @@ export default async function Card() {
           <h1>{p.name}{p.nickname && <small>{p.nickname}</small>}</h1>
           <div className="guide b"><span>baseline 0</span></div>
         </div>
-        <div className="idrow">
-          <div>
-            <a className="tel" href={`tel:${p.phone}`}>{p.phoneDisplay}</a>
-            <p className="role">{p.title}<small>{p.line}</small></p>
-          </div>
-          <Portrait name={p.name} />
-        </div>
+        <a className="tel" href={`tel:${p.phone}`}>{p.phoneDisplay}</a>
+        <p className="role">{p.title}<small>{p.line}</small></p>
         <div className="span" role="img" aria-label={`${p.since} 年開業至今 ${Y - p.since} 年`}>
           <svg className="dim" viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true">
             <path className="ln" d="M1 14H299M1 6v16M299 6v16M1 14l8-4M1 14l8 4M299 14l-8-4M299 14l-8 4" />
