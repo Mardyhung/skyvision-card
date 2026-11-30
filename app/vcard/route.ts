@@ -23,7 +23,8 @@ export async function GET() {
   return new Response(lines.join("\r\n"), {
     headers: {
       "Content-Type": "text/vcard; charset=utf-8",
-      "Content-Disposition": `attachment; filename="card.vcf"; filename*=UTF-8''${encodeURIComponent(p.name)}.vcf`,
+      "Cache-Control": "no-store",
+      "Content-Disposition": `inline; filename="card.vcf"; filename*=UTF-8''${encodeURIComponent(p.name)}.vcf`,
     },
   });
 }

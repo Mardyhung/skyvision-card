@@ -36,7 +36,7 @@ export default function Contact({ phone, website, qr, lineUrl, name }: Props) {
 
   const items = [
     <a key="tel" href={`tel:${phone}`}><b>01</b>打電話</a>,
-    <a key="vcf" href="/vcard"><b>02</b>存聯絡人</a>,
+    <a key="vcf" href="/vcard?openExternalBrowser=1"><b>02</b>存聯絡人</a>,
     ...(qr ? [<button key="qr" ref={btn} type="button" aria-expanded={open} aria-controls="qr-drawer" onClick={() => setOpen(true)}><b>03</b>LINE QR</button>] : []),
     <a key="web" href={website}><b>{qr ? "04" : "03"}</b>公司官網</a>,
   ];
@@ -58,7 +58,7 @@ export default function Contact({ phone, website, qr, lineUrl, name }: Props) {
             <img className="qr" src={qr} alt={`${name} 的 LINE QR code`} />
             <div className="acts">
               <button type="button" className="pri" onClick={share}>分享</button>
-              <a href={`${qr}&download=1`} download>存圖</a>
+              <a href={`${qr}&download=1&openExternalBrowser=1`} download>存圖</a>
             </div>
             <p className="msg" role="status">{msg}</p>
           </div>
