@@ -68,7 +68,7 @@ export default async function Card() {
           <div className="works">
             {s.works.map((w, i) => (
               <a className="sheet" key={w.slug} href={`${SITE}/projects/${encodeURIComponent(w.slug)}`}>
-                {w.mode === "photo" && w.image ? (
+                {w.image ? (
                   <div className="plate photo">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={siteImage(w.image)} alt={`${w.title} 空間照片`} loading={i < 2 ? "eager" : "lazy"} />

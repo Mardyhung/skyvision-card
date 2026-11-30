@@ -54,7 +54,7 @@ export const defaultSettings: Settings = {
     { id: "260422-meatcute", slug: "260422-meatcute", title: "Meat Cute 燒肉", subtitle: "高雄流行音樂中心", category: "餐飲空間", mode: "photo", image: "/uploads/1790839440278-1776651841358-1783051419842-a59161ca.jpg" },
     { id: "240708-tango", slug: "240708-tango", title: "Ayres Tango", subtitle: "阿根廷牛排餐酒館", category: "餐飲空間", mode: "photo", image: "/uploads/1790839318545-1720410066641-1785383831789-21932a11.jpg" },
     { id: "20250228-UM", slug: "20250228-UM", title: "屋馬", subtitle: "中港店", category: "餐飲空間", mode: "photo", image: "/uploads/2026/07/1741163699123-1785383774990-8a520d98.jpg" },
-    { id: "210729-DaCagGiogHostel", slug: "210729-DaCagGiogHostel", title: "光角背包客旅店", subtitle: "Da Cag Giog Hostel", category: "飯店旅宿", mode: "line", image: "/uploads/2026/07/1664163976125-1785385459375-8c92fd0c.jpg" },
+    { id: "210729-DaCagGiogHostel", slug: "210729-DaCagGiogHostel", title: "光角背包客旅店", subtitle: "Da Cag Giog Hostel", category: "飯店旅宿", mode: "photo", image: "/uploads/2026/07/1664163976125-1785385459375-8c92fd0c.jpg" },
   ],
   og: {
     title: "洪嘉彥｜晴天見設計 SKY VISION",

@@ -97,7 +97,6 @@ export default function Admin() {
   const add = (i: CatalogItem) => update((d) => { if (d.works.length < 12) d.works.push({ ...i, mode: i.image ? "photo" : "line" }); });
   const move = (i: number, by: number) => update((d) => { const j = i + by; [d.works[i], d.works[j]] = [d.works[j], d.works[i]]; });
   const remove = (i: number) => update((d) => { d.works.splice(i, 1); });
-  const setMode = (i: number, m: Work["mode"]) => update((d) => { d.works[i].mode = m; });
 
   if (!s) return <main className="adm"><p className="status">{status.text || "讀取中"}</p></main>;
   const p = s.profile;
@@ -127,10 +126,6 @@ export default function Admin() {
             {w.image ? <img className="thumb" src={siteImage(w.image, 128)} alt="" /> : <span className="thumb" />}
             <div>{w.title}<small>{w.subtitle}，{w.category}</small></div>
             <div className="ctl">
-              <select aria-label={`${w.title} 顯示方式`} value={w.mode} onChange={(e) => setMode(i, e.target.value as Work["mode"])}>
-                <option value="photo" disabled={!w.image}>照片</option>
-                <option value="line">線稿</option>
-              </select>
               <button aria-label="上移" disabled={i === 0} onClick={() => move(i, -1)}>↑</button>
               <button aria-label="下移" disabled={i === s.works.length - 1} onClick={() => move(i, 1)}>↓</button>
               <button aria-label={`從名片移除 ${w.title}`} onClick={() => remove(i)}>移除</button>
