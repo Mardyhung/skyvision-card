@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { headers } from "next/headers";
 import { getSettings } from "@/lib/store";
 import "./globals.css";
 
@@ -6,7 +7,12 @@ export const viewport: Viewport = { themeColor: "#0a0a09", width: "device-width"
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings();
-  const base = process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
+  // Use the host the visitor actually came in on, so the LINE preview image always resolves
+  // (works on the free vercel.app address now and on a custom domain later).
+  const h = await headers();
+  const host = h.get("x-forwarded-host") || h.get("host") || "localhost:3000";
+  const proto = h.get("x-forwarded-proto") || (host.startsWith("localhost") ? "http" : "https");
+  const base = `${proto}://${host}`;
   return {
     metadataBase: new URL(base),
     title: s.og.title,
