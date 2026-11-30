@@ -30,7 +30,7 @@ export type Settings = {
   awards: { count: number; items: { year: string; text: string }[] };
   social: SocialLink[];
   works: Work[];
-  og: { title: string; description: string };
+  og: { title: string; description: string; layout: string; firm: string; tags: string };
   updatedAt: string;
 };
 

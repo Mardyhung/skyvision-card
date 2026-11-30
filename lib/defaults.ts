@@ -56,6 +56,9 @@ export const defaultSettings: Settings = {
   og: {
     title: "洪嘉彥｜晴天見設計 SKY VISION",
     description: "精準美學 成就卓越商業。餐廳、飯店與宗教空間的室內與建築設計。",
+    layout: "centered",
+    firm: "晴天見設計",
+    tags: "策略／商空／建築",
   },
   updatedAt: "2026-11-30T00:00:00.000Z",
 };

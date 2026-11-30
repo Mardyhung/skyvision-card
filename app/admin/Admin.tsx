@@ -5,6 +5,13 @@ import { siteImage } from "@/lib/img";
 
 type Status = { text: string; err?: boolean };
 
+const OG_CHOICES = [
+  { key: "centered", label: "A 置中" },
+  { key: "titleblock", label: "B 圖框標題欄" },
+  { key: "vertical", label: "C 直書" },
+  { key: "disciplines", label: "D 專業大字" },
+];
+
 export default function Admin() {
   const [s, setS] = useState<Settings | null>(null);
   const [catalog, setCatalog] = useState<Catalog>({ syncedAt: "", source: "", items: [] });
@@ -178,7 +185,22 @@ export default function Admin() {
       </ul>
       <button className="btn ghost" style={{ marginTop: 10 }} onClick={() => update((d) => { d.social.push({ label: "Podcast", url: "https://" }); })}>新增連結</button>
 
-      <h2>LINE 預覽文字</h2>
+      <h2>LINE 預覽圖</h2>
+      <div className="ogpick" role="radiogroup" aria-label="預覽圖版型">
+        {OG_CHOICES.map((o) => (
+          <label key={o.key} className={`ogopt${s.og.layout === o.key ? " on" : ""}`}>
+            <input type="radio" name="oglayout" value={o.key} checked={s.og.layout === o.key} onChange={() => update((d) => { d.og.layout = o.key; })} />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`/og/${o.key}?v=${encodeURIComponent(s.updatedAt)}`} alt="" loading="lazy" />
+            <span>{o.label}</span>
+          </label>
+        ))}
+      </div>
+      <p className="note" style={{ margin: "8px 0 14px" }}>縮圖顯示的是上次儲存的文字。改完文字先儲存，再重新整理就會看到。</p>
+      <div className="fgrid" style={{ marginBottom: 12 }}>
+        <label className="fld">圖上的公司名<input value={s.og.firm} onChange={(e) => update((d) => { d.og.firm = e.target.value; })} /></label>
+        <label className="fld">圖上的三個專業（用／分開）<input value={s.og.tags} onChange={(e) => update((d) => { d.og.tags = e.target.value; })} /></label>
+      </div>
       <div className="fgrid">
         <label className="fld">標題<input value={s.og.title} onChange={(e) => update((d) => { d.og.title = e.target.value; })} /></label>
         <label className="fld">描述<input value={s.og.description} onChange={(e) => update((d) => { d.og.description = e.target.value; })} /></label>
