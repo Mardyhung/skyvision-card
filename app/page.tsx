@@ -1,0 +1,105 @@
+import { getSettings } from "@/lib/store";
+import { SITE } from "@/lib/defaults";
+import { siteImage } from "@/lib/img";
+import LineDrawing from "./LineDrawing";
+
+export const dynamic = "force-dynamic";
+
+const short = (c?: string) => (c ?? "").replace("空間", "").replace("飯店旅宿", "旅宿") || "作品";
+
+export default async function Card() {
+  const s = await getSettings();
+  const p = s.profile;
+  const now = new Date();
+  const Y = Number(now.toLocaleString("en-US", { timeZone: "Asia/Taipei", year: "numeric" }));
+  const today = now.toLocaleDateString("sv-SE", { timeZone: "Asia/Taipei" }).replaceAll("-", ".");
+
+  return (
+    <main className="card">
+      <header className="top">
+        <div className="brand">
+          <span className="mark" role="img" aria-label="晴天見 SKY VISION 標誌" />
+          <span className="word" role="img" aria-label="SKY VISION" />
+        </div>
+        <span className="sheetno">A-001</span>
+      </header>
+
+      <section className="hero">
+        <span className="crop tl" /><span className="crop tr" /><span className="crop bl" /><span className="crop br" />
+        <div className="meta"><span>名片 比例 1:1</span><span>{today}</span></div>
+        <div className="nm">
+          <div className="guide t"><span>cap 880</span></div>
+          <div className="vguide" />
+          <h1>{p.name}</h1>
+          <div className="guide b"><span>baseline 0</span></div>
+        </div>
+        {p.handle && <p className="handle">{p.handle}</p>}
+        <p className="role">{p.title}<small>{p.line}</small></p>
+        <svg className="dim" viewBox="0 0 400 30" role="img" aria-label={`${p.since} 年開業至今`}>
+          <path className="ln" d="M1 14H399M1 6v16M399 6v16M1 14l8-4M1 14l8 4M399 14l-8-4M399 14l-8 4" />
+          <text x="2" y="30">{p.since}</text>
+          <text x="200" y="9" textAnchor="middle">{Y - p.since} 年</text>
+          <text x="398" y="30" textAnchor="end">{Y}</text>
+        </svg>
+      </section>
+
+      <nav className="cta" aria-label="聯絡">
+        <a href={`tel:${p.phone}`}><b>01</b>打電話</a>
+        <a href="/vcard"><b>02</b>存聯絡人</a>
+        <a href={p.website}><b>03</b>公司官網</a>
+      </nav>
+      <p className="num">{p.phoneDisplay}</p>
+
+      {s.awards.items.length > 0 && (
+        <section className="sec">
+          <div className="sh"><h2>國際獎項</h2><span>{p.since} 至今</span></div>
+          <div className="awards">
+            <span className="big">{s.awards.count}<small>項國際設計獎</small></span>
+            {s.awards.items.slice(0, 4).map((a) => (
+              <div key={a.year + a.text}><b>{a.year}</b>{a.text}</div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {s.works.length > 0 && (
+        <section className="sec">
+          <div className="sh"><h2>近期作品</h2><span>{s.works.length} 件</span></div>
+          <div className="works">
+            {s.works.map((w, i) => (
+              <a className="sheet" key={w.slug} href={`${SITE}/projects/${encodeURIComponent(w.slug)}`}>
+                {w.mode === "photo" && w.image ? (
+                  <div className="plate photo">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={siteImage(w.image)} alt={`${w.title} 空間照片`} loading={i < 2 ? "eager" : "lazy"} />
+                    <span className="tick" />
+                  </div>
+                ) : (
+                  <div className="plate"><LineDrawing seed={w.slug} kind={short(w.category)} /></div>
+                )}
+                <div className="tb">
+                  <div className="t">{w.title}<small>{w.subtitle}</small></div>
+                  <div className="n">{short(w.category)}<br />A-{String(i + 2).padStart(3, "0")}</div>
+                </div>
+              </a>
+            ))}
+          </div>
+          <p className="swipe">左右滑動，點圖紙看完整案例</p>
+        </section>
+      )}
+
+      {s.social.length > 0 && (
+        <section className="sec">
+          <div className="sh"><h2>晴天見設計／{p.handle}</h2><span>社群</span></div>
+          <div className="social">
+            {s.social.map((l) => (
+              <a key={l.label + l.url} href={l.url}>{l.label}<span>{l.label.slice(0, 1).toUpperCase()}</span></a>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <footer className="foot"><p>{p.motto}</p><span className="mark" aria-hidden="true" /></footer>
+    </main>
+  );
+}
