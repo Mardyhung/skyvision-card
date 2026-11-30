@@ -3,19 +3,18 @@ import path from "path";
 import { defaultSettings } from "./defaults";
 import type { Catalog, Settings } from "./types";
 
-// Production: Vercel Blob (set BLOB_READ_WRITE_TOKEN by connecting a Blob store).
+// Production: a private Vercel Blob store connected to the project.
 // Local dev without a token: JSON files in ./data.
-const useBlob = () => Boolean(process.env.BLOB_READ_WRITE_TOKEN);
+const useBlob = () => Boolean(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
 const localPath = (name: string) => path.join(process.cwd(), "data", name.replace(".json", ".local.json"));
 
 async function readJson<T>(name: string, fallback: T): Promise<T> {
   try {
     if (useBlob()) {
-      const { head } = await import("@vercel/blob");
-      const meta = await head(name);
-      const res = await fetch(`${meta.url}?t=${Date.now()}`, { cache: "no-store" });
-      if (!res.ok) return fallback;
-      return (await res.json()) as T;
+      const { get } = await import("@vercel/blob");
+      const res = await get(name, { access: "private", useCache: false });
+      if (!res?.stream) return fallback;
+      return JSON.parse(await new Response(res.stream).text()) as T;
     }
     return JSON.parse(await fs.readFile(localPath(name), "utf-8")) as T;
   } catch {
@@ -28,11 +27,10 @@ async function writeJson(name: string, data: unknown) {
   if (useBlob()) {
     const { put } = await import("@vercel/blob");
     await put(name, body, {
-      access: "public",
+      access: "private",
       addRandomSuffix: false,
       allowOverwrite: true,
       contentType: "application/json",
-      cacheControlMaxAge: 60,
     });
     return;
   }
