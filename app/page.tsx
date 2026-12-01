@@ -58,7 +58,7 @@ export default async function Card() {
               ))}
             </div>
           </div>
-          {s.awards.items.length > 4 && <p className="swipe">上下滑動看全部 {s.awards.items.length} 筆</p>}
+          {s.awards.items.length > 4 && <p className="swipe">上下滑動看全部</p>}
         </section>
       )}
 
