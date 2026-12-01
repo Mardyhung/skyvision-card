@@ -53,37 +53,48 @@ export function LayoutCentered(d: OgData) {
   );
 }
 
-// 2. Title block: the card as a drawing sheet with a title block along the bottom.
+// 2. Title block, portrait 4:5 (LINE shows tall previews at full height, like Threads posts).
+export const TALL_W = 1080;
+export const TALL_H = 1350;
+function dotsTall() {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${TALL_W}" height="${TALL_H}"><defs><pattern id="d" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1.3" fill="${GOLD}" fill-opacity=".34"/></pattern></defs><rect width="100%" height="100%" fill="#0a0a09"/><rect width="100%" height="100%" fill="url(#d)"/></svg>`;
+  return `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
+}
 export function LayoutTitleBlock(d: OgData) {
+  const C = ({ x, y, r, b }: { x: number; y: number; r?: boolean; b?: boolean }) => (
+    <div style={{ position: "absolute", left: x, top: y, width: 28, height: 28, borderColor: GOLD, borderStyle: "solid", borderTopWidth: b ? 0 : 2, borderBottomWidth: b ? 2 : 0, borderLeftWidth: r ? 0 : 2, borderRightWidth: r ? 2 : 0 }} />
+  );
   return (
-    <Frame bg={dots()}>
-      <div style={{ width: 600, height: 600, display: "flex", flexDirection: "column", background: "#0a0a09", border: `1px solid ${GOLD}`, position: "relative" }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "22px 26px", borderBottom: `1px solid ${RULE}` }}>
-          <img src={d.word} width={190} height={18} alt="" />
-          <div style={{ fontFamily: "sans", fontSize: 18, color: GOLD }}>A-001</div>
+    <div style={{ width: TALL_W, height: TALL_H, display: "flex", position: "relative", background: "#0a0a09" }}>
+      <img src={dotsTall()} width={TALL_W} height={TALL_H} alt="" style={{ position: "absolute", top: 0, left: 0 }} />
+      <div style={{ position: "absolute", left: 56, top: 56, width: TALL_W - 112, height: TALL_H - 112, display: "flex", flexDirection: "column", background: "#0a0a09", border: `2px solid ${GOLD}` }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "40px 48px", borderBottom: `1px solid ${RULE}` }}>
+          <img src={d.word} width={330} height={31} alt="" />
+          <div style={{ fontFamily: "sans", fontSize: 30, color: GOLD }}>A-001</div>
         </div>
-        <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", padding: "0 40px", position: "relative" }}>
-          <Crop x={20} y={16} /><Crop x={562} y={16} r /><Crop x={20} y={376} b /><Crop x={562} y={376} r b />
+        <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", padding: "0 72px", position: "relative" }}>
+          <C x={34} y={34} /><C x={TALL_W - 112 - 64} y={34} r /><C x={34} y={826} b /><C x={TALL_W - 112 - 64} y={826} r b />
           <div style={{ display: "flex", alignItems: "flex-end" }}>
-            <div style={{ fontFamily: "serif", fontSize: 112, letterSpacing: 10, color: INK, lineHeight: 1 }}>{d.name}</div>
-            {d.nickname && <div style={{ fontFamily: "serif", fontSize: 30, letterSpacing: 4, color: GOLD2, marginLeft: 10, marginBottom: 8 }}>{d.nickname}</div>}
+            <div style={{ fontFamily: "serif", fontSize: 196, letterSpacing: 16, color: INK, lineHeight: 1 }}>{d.name}</div>
+            {d.nickname && <div style={{ fontFamily: "serif", fontSize: 54, letterSpacing: 6, color: GOLD2, marginLeft: 16, marginBottom: 14 }}>{d.nickname}</div>}
           </div>
-          <div style={{ display: "flex", alignItems: "center", marginTop: 20 }}>
-            <div style={{ width: 40, height: 1, background: GOLD }} />
-            <div style={{ fontFamily: "serif", fontSize: 30, color: INK, letterSpacing: 8, marginLeft: 16 }}>{d.firm}</div>
+          <div style={{ height: 1, background: RULE, marginTop: 44, marginBottom: 40 }} />
+          <div style={{ display: "flex", alignItems: "center" }}>
+            <div style={{ width: 64, height: 2, background: GOLD }} />
+            <div style={{ fontFamily: "serif", fontSize: 58, color: INK, letterSpacing: 14, marginLeft: 26 }}>{d.firm}</div>
           </div>
-          {d.phone && <div style={{ fontFamily: "serif", fontSize: 30, color: GOLD2, letterSpacing: 4, marginTop: 14, marginLeft: 56 }}>{d.phone}</div>}
+          {d.phone && <div style={{ fontFamily: "serif", fontSize: 66, color: GOLD2, letterSpacing: 6, marginTop: 28, marginLeft: 90 }}>{d.phone}</div>}
         </div>
-        <div style={{ display: "flex", borderTop: `1px solid ${GOLD}` }}>
+        <div style={{ display: "flex", borderTop: `2px solid ${GOLD}` }}>
           {d.tags.map((t, i) => (
-            <div key={t} style={{ flex: 1, display: "flex", flexDirection: "column", padding: "16px 20px", borderLeft: i ? `1px solid ${GOLD}` : "none" }}>
-              <div style={{ fontFamily: "sans", fontSize: 15, color: GOLD }}>{`0${i + 1}`}</div>
-              <div style={{ fontFamily: "serif", fontSize: 40, color: GOLD2, letterSpacing: 6, marginTop: 4 }}>{t}</div>
+            <div key={t} style={{ flex: 1, display: "flex", flexDirection: "column", padding: "28px 34px 34px", borderLeft: i ? `2px solid ${GOLD}` : "none" }}>
+              <div style={{ fontFamily: "sans", fontSize: 26, color: GOLD }}>{`0${i + 1}`}</div>
+              <div style={{ fontFamily: "serif", fontSize: 76, color: GOLD2, letterSpacing: 10, marginTop: 8 }}>{t}</div>
             </div>
           ))}
         </div>
       </div>
-    </Frame>
+    </div>
   );
 }
 
@@ -153,3 +164,4 @@ export function LayoutDisciplines(d: OgData) {
 
 export const LAYOUTS = { centered: LayoutCentered, titleblock: LayoutTitleBlock, vertical: LayoutVertical, disciplines: LayoutDisciplines };
 export type LayoutKey = keyof typeof LAYOUTS;
+export const ogSize = (k: string) => (k === "titleblock" ? { width: TALL_W, height: TALL_H } : { width: OG_W, height: OG_H });

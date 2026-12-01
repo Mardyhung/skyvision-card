@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
 import { getSettings } from "@/lib/store";
+import { ogKey } from "@/lib/ogRender";
+import { ogSize } from "@/lib/ogLayouts";
 import "./globals.css";
 
 export const viewport: Viewport = { themeColor: "#0a0a09", width: "device-width", initialScale: 1, viewportFit: "cover" };
@@ -13,13 +15,16 @@ export async function generateMetadata(): Promise<Metadata> {
   const host = h.get("x-forwarded-host") || h.get("host") || "localhost:3000";
   const proto = h.get("x-forwarded-proto") || (host.startsWith("localhost") ? "http" : "https");
   const base = `${proto}://${host}`;
+  const key = ogKey(undefined, s.og.layout);
+  // Versioned URL so LINE fetches a fresh preview whenever settings change.
+  const image = { url: `/og/${key}?v=${encodeURIComponent(s.updatedAt || "1")}`, ...ogSize(key), alt: s.og.title };
   return {
     metadataBase: new URL(base),
     title: s.og.title,
     description: s.og.description,
     icons: { icon: "/logo-icon.png" },
-    openGraph: { title: s.og.title, description: s.og.description, type: "profile", locale: "zh_TW" },
-    twitter: { card: "summary_large_image", title: s.og.title, description: s.og.description },
+    openGraph: { title: s.og.title, description: s.og.description, type: "profile", locale: "zh_TW", images: [image] },
+    twitter: { card: "summary_large_image", title: s.og.title, description: s.og.description, images: [image.url] },
   };
 }
 

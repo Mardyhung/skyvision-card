@@ -123,7 +123,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .ogopt.on{border-color:var(--gold2);background:#c9a96b14}
 .ogopt input{position:absolute;opacity:0;pointer-events:none}
 .ogopt:focus-within{outline:1px solid var(--gold2);outline-offset:2px}
-.ogopt img{display:block;width:100%;aspect-ratio:1200/630;object-fit:cover;background:var(--bg2);margin-bottom:6px}
+.ogopt img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:var(--bg2);margin-bottom:6px}
 
 /* LINE QR drawer */
 .sheet-bg{position:fixed;inset:0;z-index:20;background:#000000a6;opacity:0;pointer-events:none;transition:opacity .3s}
